@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./ThemeToggle";
 import { Menu, X } from "lucide-react";
+import logo from "@/assets/logo2.jpeg";
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,10 +44,13 @@ export const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex items-center space-x-2 group">
-            <div className="text-2xl md:text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-              ImpulseOne
-            </div>
-          </Link>
+  <img
+    src={logo}
+    alt="ImpulseOne Logo"
+    className="h-10 md:h-12 w-auto object-contain"
+    style={{ aspectRatio: "1.6 / 1" }} // or remove this if your logo has natural aspect ratio and "object-contain" suffices
+  />
+</Link>
 
           <nav className="hidden md:flex items-center space-x-1">
             {navLinks.map((link) => (
